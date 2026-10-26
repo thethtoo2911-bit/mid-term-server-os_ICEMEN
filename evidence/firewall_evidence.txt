@@ -1,0 +1,24 @@
+ICEMEN — Firewall evidence excerpts
+Source: original session.log, uploaded in ICEMEN_verified_lab_files.tar.gz.
+This is a readable transcription of selected recorded observations, not a second raw recording or a newly executed test. See the unchanged session.log for full chronology.
+
+First session: 2026-10-26 06:25:59–06:27:50 UTC.
+Observed before repair:
+;; communications error to 192.168.19.10#53: timed out
+;; communications error to 127.0.0.1#53: timed out
+
+Command: iptables -L INPUT -n -v --line-numbers
+Recorded rule (spacing normalized):
+1  4  324  DROP  17  --  *  *  0.0.0.0/0  0.0.0.0/0  udp dpt:53
+
+Recorded repair command:
+iptables -D INPUT -p udp --dport 53 -j DROP
+
+Second appended session: 2026-10-26 06:55:49–06:56:49 UTC.
+The INPUT rule listing contained its header and no rule rows.
+The client SOA query returned status NOERROR and flags qr aa rd.
+Repeating the deletion produced:
+iptables: Bad rule (does a matching rule exist in that chain?).
+This followed the already successful removal; the checker remained 25/25.
+
+Limitations: repairs were applied together before combined validation. No isolated before/after TCP comparison was recorded. The root prompt does not establish an individual operator's identity. File ownership in this commit plan is a present review assignment, not proof of who performed the earlier repair.
