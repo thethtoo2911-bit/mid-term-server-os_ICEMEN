@@ -1,0 +1,28 @@
+ICEMEN — Validation evidence excerpts
+Source: original session.log. This is a readable selection of actual recorded results, not a replacement for session.log or checker_result.txt.
+
+First session baseline: TOTAL: 11.0 / 25.
+Before repair the named-checkconf output included:
+zone novapeak.lab/IN: loading from master file /etc/bind/db.MISSING failed: file not found
+
+After the repair batch, validation included:
+zone novapeak.lab/IN: loaded serial 2024010102
+zone 19.168.192.in-addr.arpa/IN: loaded serial 2024010102
+Both named-checkzone commands returned OK.
+dhcpd -t -cf /etc/dhcp/dhcpd.conf printed no syntax error.
+systemctl is-active named isc-dhcp-server returned active twice.
+
+Recorded client query:
+ip netns exec client dig @192.168.19.10 api.novapeak.lab +short
+Returned: 192.168.19.40
+
+Recorded reverse query:
+ip netns exec client dig @192.168.19.10 -x 192.168.19.10 +short
+Returned: ns1.novapeak.lab.
+
+Final checker: TOTAL: 25.0 / 25, all C1–C11 checks passed.
+Client leased 192.168.19.104, DHCP advertised 192.168.19.10, and www resolved through the leased resolver. Full checker lines are in checker_result.txt.
+
+The second appended recording begins with an already successful checker result and verifies the repaired state; it is not a second independent diagnosis of a freshly broken server.
+Both recorded sessions closed with COMMAND_EXIT_CODE="0".
+The supplied checker result does not establish the incident-log, AI-critique or individual-contribution marks. No fresh live service checks were run when preparing this excerpt.
